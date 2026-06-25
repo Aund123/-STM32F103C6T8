@@ -78,18 +78,18 @@ void Button_Check(void) {
     {
         last_btn_check = current_time;
         
-        // Кнопка ON (PBx) - активный уровень HIGH (подтяжка down)
+        // Кнопка ON активный уровень HIGH 
         if (HAL_GPIO_ReadPin(GPIOB, ON_Pin) == GPIO_PIN_SET)
         {
-            HAL_Delay(20); // Дополнительная защита от дребезга
+            HAL_Delay(20); 
             if (HAL_GPIO_ReadPin(GPIOB, ON_Pin) == GPIO_PIN_SET)
             {
                 btn_on_pressed = 1;
-                system_running = 1; // Запуск программы
+                system_running = 1; 
             }
         }
         
-        // Кнопка OFF (PBx) - активный уровень HIGH
+        // Кнопка OFF  - активный уровень HIGH
         if (HAL_GPIO_ReadPin(GPIOB, OFF_Pin) == GPIO_PIN_SET)
         {
             HAL_Delay(20);
@@ -102,6 +102,7 @@ void Button_Check(void) {
     }
 }
 
+//Определения угла стрелы
 void Servo_angel(uint16_t angel) {
   if (angel > 180) {
     angel = 180;
@@ -169,47 +170,9 @@ int main(void)
   MX_TIM1_Init();
   
   /* USER CODE BEGIN 2 */
-   DHT11_Begin(&dht11, GPIOA, GPIO_PIN_1, &htim1);
-  //static DHT_sensor livingRoom = {GPIOA, GPIO_PIN_1, DHT11, GPIO_NOPULL};
-
-  
-  
-  // Первый вывод на экран (приветствие)
-
-
-  
-  // Инициализация OLED
+  DHT11_Begin(&dht11, GPIOA, GPIO_PIN_1, &htim1);
   SSD1306_Init();
   
-  // Приветственный экран
-
-
-
-  /*char snum [ 5 ] ;
-
-  SSD1306_GotoXY ( 0 , 0 ) ; 
-  SSD1306_Puts ( " NIZAR " ,  & Font_11x18 ,  1 ) ; 
-  SSD1306_GotoXY ( 0 ,  30 ) ; 
-  SSD1306_Puts ( " MOHIDEEN " ,  & Font_11x18 ,  1 ) ; 
-  SSD1306_UpdateScreen ( ) ; 
-  HAL_Delay ( 1000 ) ;
-
-  SSD1306_ScrollRight ( 0 , 7 ) ; 
-  HAL_Delay ( 3000 ) ; 
-  SSD1306_ScrollLeft ( 0 , 7 ) ; 
-  HAL_Delay ( 3000 ) ; 
-  SSD1306_Stopscroll ( ) ; 
-  SSD1306_Clear ( ) ; 
-  SSD1306_GotoXY ( 35 , 0 ) ; 
-  SSD1306_Puts ( " SCORE " ,  & Font_11x18 ,  1 ) ;*/
-  /* USER CODE END 2 */
-
-  /* Infinite loop */
-  /* USER CODE BEGIN WHILE */
-
-  /*char buffer[16];
-  char msg[32];
-  uint32_t last_read = 0;*/
 
   HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_1);
 
